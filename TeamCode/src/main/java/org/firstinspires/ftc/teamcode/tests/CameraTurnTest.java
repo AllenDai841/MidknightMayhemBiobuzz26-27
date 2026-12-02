@@ -8,7 +8,6 @@ import org.firstinspires.ftc.teamcode.subsystems.Motor;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 
-import java.util.ArrayList;
 
 public class CameraTurnTest extends OpMode {
     String tagName = "RED SCORING";
