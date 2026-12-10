@@ -29,5 +29,11 @@ public class Transfer{
     public void runBlocker(){
         blocker.setPower(1);
     }
+    public void stopBlocker(){
+        blocker.setPower(0);
+    }
+    public void startBlocker(){
+        blocker.setPower(0.5);
+    }
 
 }
