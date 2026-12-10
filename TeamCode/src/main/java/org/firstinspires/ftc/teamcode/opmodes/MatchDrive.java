@@ -60,6 +60,9 @@ public class MatchDrive extends OpMode {
         if(gamepad1.x){//hold to shoot
             manager.setState(3);
         }
+        if(gamepad1.xWasReleased()){
+            manager.setState(2);
+        }
         manager.run();
     }
 }

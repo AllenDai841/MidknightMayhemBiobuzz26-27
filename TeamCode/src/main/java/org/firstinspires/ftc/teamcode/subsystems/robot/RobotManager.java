@@ -16,6 +16,7 @@ public class RobotManager {
         this.transferManager = transferManager;
         this.shooterManager = shooterManager;
         this.intake = intake;
+        intake.setTargetRPM(1000);
     }
     public void nothing(){
         if(state == 0) {

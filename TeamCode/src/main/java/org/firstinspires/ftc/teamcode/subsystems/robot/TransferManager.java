@@ -26,7 +26,7 @@ public class TransferManager {
         }
     }
     public void runShot(){
-        if(state == 1){
+        if(state == 2){
             transfer.startTransfer();
             transfer.startBlocker();
         }

@@ -18,6 +18,7 @@ public class ShooterManager {
     public void rest(){
         if(state == 0){
             setShooterRPM(0);
+            shooter.stopShooter();
         }
     }
     public void spinUp(){
