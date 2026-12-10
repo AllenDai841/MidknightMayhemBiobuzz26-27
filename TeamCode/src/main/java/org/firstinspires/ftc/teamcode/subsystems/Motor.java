@@ -26,4 +26,8 @@ public class Motor{
         return motor.getVelocity() * 60 / ticksPerRevolution;
     }
 
+    public void stop(){
+        motor.setPower(0);
+    }
+
 }

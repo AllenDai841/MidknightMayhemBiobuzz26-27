@@ -13,12 +13,14 @@ public class LimelightTest extends OpMode {
     public void init() {
         limelight = new Limelight(hardwareMap.get(Limelight3A.class, "limelight"));
         limelight.start();
+        limelight.setPipeline(0);
     }
 
     @Override
     public void loop() {
         limelight.getResult();
         limelight.getDetected();
+        limelight.getAprilTag();
         telemetry.addLine("Detected: "+ limelight.getDetected());
     }
 }

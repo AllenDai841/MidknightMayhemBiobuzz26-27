@@ -22,13 +22,14 @@ public class motorTest extends OpMode {
 
     @Override
     public void loop() {
+        
         if (gamepad1.dpadUpWasPressed()) rpm += 100;
         if (gamepad1.dpadDownWasPressed()) rpm -= 100;
         if (gamepad1.bWasPressed()) rpm = 0;
 
         motor.setRPM(rpm);
 
-        telemetry.addData("target", rpm);
+        telemetry.addData("target", rpm);//target 3700
         telemetry.addData("actual", motor.getVelocity() * 60 / ticksPerRevolution);
         telemetry.addLine("Type rpm in Panels, or dpad up/down = +/-100, B = stop");
     }

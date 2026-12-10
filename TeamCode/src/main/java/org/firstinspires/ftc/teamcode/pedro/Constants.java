@@ -27,7 +27,7 @@ public class Constants {
 
     });
     public static TwoWheelConfig localizerConfig = new TwoWheelConfig(c -> {
-        c.xPodName.set("bl");//0.468+1.503
+        c.xPodName.set("bl");
         c.yPodName.set("br");
         c.imuName.set("imu");
         c.xPodOffset.set(5.283);
