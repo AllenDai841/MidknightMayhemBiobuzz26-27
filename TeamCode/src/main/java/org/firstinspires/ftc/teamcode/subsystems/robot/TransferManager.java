@@ -5,6 +5,7 @@ public class TransferManager {
     //0: both rest
     //1: run + block
     //2: run + no block
+    //3: reverse + reverse
     int state = 0;
     public void setState(int state){
         this.state = state;
@@ -21,13 +22,24 @@ public class TransferManager {
     }
     public void runBlock(){
         if(state == 1){
+            transfer.setTargetRPM(3500);
             transfer.startTransfer();
             transfer.stopBlocker();
         }
     }
     public void runShot(){
         if(state == 2){
+            transfer.setTargetRPM(3500);
             transfer.startTransfer();
+            transfer.setBlockerPower(0.5);
+            transfer.startBlocker();
+        }
+    }
+    public void reverseTransfer(){
+        if(state == 3){
+            transfer.setTargetRPM(-3500);
+            transfer.startTransfer();
+            transfer.setBlockerPower(-0.5);
             transfer.startBlocker();
         }
     }
@@ -35,5 +47,6 @@ public class TransferManager {
         bothRest();
         runBlock();
         runShot();
+        reverseTransfer();
     }
 }

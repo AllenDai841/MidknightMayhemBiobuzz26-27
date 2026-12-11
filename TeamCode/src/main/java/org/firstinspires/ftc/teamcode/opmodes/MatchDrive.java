@@ -63,6 +63,9 @@ public class MatchDrive extends OpMode {
         if(gamepad1.xWasReleased()){
             manager.setState(2);
         }
+        if(gamepad1.leftBumperWasPressed()){
+            manager.setState(4);
+        }
         manager.run();
     }
 }

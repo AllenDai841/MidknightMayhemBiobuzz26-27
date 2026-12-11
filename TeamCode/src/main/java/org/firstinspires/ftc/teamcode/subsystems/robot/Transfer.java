@@ -8,11 +8,13 @@ public class Transfer{
     Motor transferMotor;
     double rpm;
     CRServo blocker;
+    double blockerPower;
     public Transfer(Motor transferMotor, CRServo blocker){
         this.transferMotor = transferMotor;
         rpm = 0;
         this.transferMotor.stop();
         this.blocker = blocker;
+        blockerPower = 0.5;
     }
     public void setTargetRPM(double rpm){
         this.rpm = rpm;
@@ -33,7 +35,10 @@ public class Transfer{
         blocker.setPower(0);
     }
     public void startBlocker(){
-        blocker.setPower(0.5);
+        blocker.setPower(blockerPower);
+    }
+    public void setBlockerPower(double power){
+        blockerPower = power;
     }
 
 }

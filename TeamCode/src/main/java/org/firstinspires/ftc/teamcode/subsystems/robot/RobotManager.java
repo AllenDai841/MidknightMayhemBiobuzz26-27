@@ -8,6 +8,7 @@ public class RobotManager {
     //1: intaking
     //2: spin up
     //3: shoot
+    //4: reverse
     int state = 0;
     public void setState(int state){
         this.state = state;
@@ -56,11 +57,20 @@ public class RobotManager {
             }
         }
     }
+    public void reverse(){
+        if(state == 4){
+            transferManager.setState(3);
+            shooterManager.setState(0);
+            intake.reverseIntake();
+            runSub();
+        }
+    }
     public void run(){
         nothing();
         intaking();
         spinUp();
         shoot();
+        reverse();
     }
     public void runSub(){
         transferManager.run();

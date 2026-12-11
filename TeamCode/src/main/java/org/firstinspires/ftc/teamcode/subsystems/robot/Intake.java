@@ -17,6 +17,9 @@ public class Intake{
     public void startIntake(){
         intakeMotor.setRPM(rpm);
     }
+    public void reverseIntake(){
+        intakeMotor.setRPM(-rpm);
+    }
     public void stopIntake(){
         intakeMotor.stop();
     }
