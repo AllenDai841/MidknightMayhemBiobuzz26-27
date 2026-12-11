@@ -1,9 +1,12 @@
 package org.firstinspires.ftc.teamcode.subsystems.robot;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+
 public class RobotManager {
     TransferManager transferManager;
     ShooterManager shooterManager;
     Intake intake;
+    Telemetry telemetry;
     //0: nothing
     //1: intaking
     //2: spin up
@@ -13,11 +16,12 @@ public class RobotManager {
     public void setState(int state){
         this.state = state;
     }
-    public RobotManager(TransferManager transferManager,ShooterManager shooterManager, Intake intake){
+    public RobotManager(TransferManager transferManager,ShooterManager shooterManager, Intake intake, Telemetry telemetry){
         this.transferManager = transferManager;
         this.shooterManager = shooterManager;
         this.intake = intake;
         intake.setTargetRPM(1000);
+        this.telemetry = telemetry;
     }
     public void nothing(){
         if(state == 0) {
@@ -25,6 +29,7 @@ public class RobotManager {
             shooterManager.setState(0);
             intake.stopIntake();
             runSub();
+            telemetry.addData("State: ", "nothing");
         }
     }
     public void intaking(){
@@ -33,6 +38,7 @@ public class RobotManager {
             shooterManager.setState(0);
             intake.startIntake();
             runSub();
+            telemetry.addData("State: ", "intake");
         }
     }
     public void spinUp(){
@@ -41,6 +47,7 @@ public class RobotManager {
             shooterManager.setState(1);
             intake.stopIntake();
             runSub();
+            telemetry.addData("State: ", "spin up");
         }
     }
     public void shoot(){
@@ -55,6 +62,7 @@ public class RobotManager {
                 state = 2;
                 runSub();
             }
+            telemetry.addData("State: ", "shooting");
         }
     }
     public void reverse(){
@@ -63,6 +71,7 @@ public class RobotManager {
             shooterManager.setState(0);
             intake.reverseIntake();
             runSub();
+            telemetry.addData("State: ", "reverse");
         }
     }
     public void run(){
