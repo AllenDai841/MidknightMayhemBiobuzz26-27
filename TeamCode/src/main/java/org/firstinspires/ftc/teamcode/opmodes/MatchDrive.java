@@ -24,7 +24,7 @@ public class MatchDrive extends OpMode {
     @Override
     public void init() {
         drive = new Drive(hardwareMap);
-        manager = new RobotManager(new TransferManager(new Transfer(new Motor(hardwareMap.get(DcMotorEx.class, "transfer"), 28), hardwareMap.get(CRServo.class, "blocker"))), new ShooterManager(new Shooter(new Motor(hardwareMap.get(DcMotorEx.class, "shooter"), 28))), new Intake(new Motor(hardwareMap.get(DcMotorEx.class, "intake"), 28)), telemetry);
+        manager = new RobotManager(new TransferManager(new Transfer(new Motor(hardwareMap.get(DcMotorEx.class, "transfer"), 28, 1), hardwareMap.get(CRServo.class, "blocker"))), new ShooterManager(new Shooter(new Motor(hardwareMap.get(DcMotorEx.class, "shooter"), 28, 1))), new Intake(new Motor(hardwareMap.get(DcMotorEx.class, "intake"), 28, 1)), telemetry);
         manager.setState(0);
     }
 
